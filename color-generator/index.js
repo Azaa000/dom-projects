@@ -30,30 +30,12 @@ const families = [
   { name: "fuchsia", hue: 292, saturation: 82 },
 ];
 
-let selectedFamilies = ["red", "amber", "emerald", "sky", "violet", "pink".map(name)=>famili]
+let selectedFamilies = ["red", "amber", "emerald", "sky", "violet", "pink"].map((name)=>families.find((family) => family.name === name));
 
-console.log(selectionFamilies)
-const renderColors = () => {
-    selectionFamilies.forEach((family) => {
-        const template = `
-        <div>
-            <h2 class ="mb-3 text-sm font-semibold capitalize text-zine-200">$(family.name)</h2>
-            div class = "grid grid-cols-5 gap-2 sm:gap-3 lg:grid-cols-10">
-            </div>
-            </div>
-            `;
-
-    colors.innerHTML += template;
-    });
-};
-
-renderColors();
-
-
-const hslToHex = (hue, saturation, light) => {
-  const l = light / 100;
+const hslToHex = ({ hue, saturation, lightness }) => {
+  const l = lightness / 100;
   const s = saturation / 100;
-  const amplitude = s * Math.min(l, 1 - l);
+  const amplitude = s * Math.min(l, 1-l);
 
   const channel = (offset) => {
     const position = (offset + hue / 30) % 12;
@@ -65,3 +47,53 @@ const hslToHex = (hue, saturation, light) => {
 
   return `#${channel(0)}${channel(8)}${channel(4)}`.toUpperCase();
 };
+
+colors.addEventListener("click", async (event) => {
+  const button = event.target.closest("button[data-hex]");
+  if (!button) return;
+
+  await navigator.clipboard.writeText(button.dataset.hex);
+  statusElement.textContent = `Copied ${button.dataset.hex}`;
+});
+const renderColors = () => {
+  colors.innerHTML = "";
+    selectedFamilies.forEach(({ name, hue, saturation}) => {
+      const colorButtons = shades
+        .map((shade, index) => {
+          const hex = hslToHex({hue, saturation, lightness: ligtness[index]});
+
+          return `<button type="button" data-hex="${hex}" class="group min-w-0 cursor-pointer rounded-xl text-center">
+          <span style="background-color: ${hex}" class="block h-16 rounded-xl transition group-hover:-translate-y-1 group-hover:shadow-lg"></span>
+          <span class="mt-2 block text-xs font-medium tabular-nums ">${shade}</span>
+          <span class="mt-1 block pb-1 font-mono text-[9px]">${hex}</span>
+        </button>`;
+        })
+        .join("");
+       
+    const template = `
+    <div>
+      <h2 class="mb-3 text-sm font-semibold capitalize text-zinc-200">${name}</h2>
+          <div class="grid grid-cols-5 gap-2 sm:gap-3 lg:grid-cols-10">
+            ${colorButtons}
+          </div>
+        </div>
+        `;
+
+    colors.innerHTML += template;
+    });
+};
+
+shufflePalettes.addEventListener("click", () => {
+  const remaining = [...families];
+  selectedFamilies = [];
+
+  for (let i = 0; i < 6; i++){
+    const randomIndex = Math.floor(Math.random() * remaining.length);
+  selectedFamilies.push(remaining[randomIndex]);
+
+  remaining.splice(randomIndex, 1)
+  }
+
+  renderColors();
+})
+renderColors();
