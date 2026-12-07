@@ -1,9 +1,9 @@
 const SCREENS = {
-  idle:    { icon: "◎",   title: "Ready when you are", description: "Click to start",       bg: "bg-[#27272A]", text: "text-[#F4F4F5]" },
-  waiting: { icon: "•••", title: "Wait for green",     description: "Not yet. Stay ready.", bg: "bg-[#4C0519]", text: "text-[#F4F4F5]" },
-  go:      { icon: "!",   title: "Click now!",         description: "Go, go, go!",          bg: "bg-[#D9F99D]", text: "text-[#0A0A0A]" },
-  result:  { icon: "✓",   title: "",                  description: "Click to play again",  bg: "bg-[#27272A]", text: "text-[#F4F4F5]" },
-  tooSoon: { icon: "↻",   title: "Too soon!",          description: "Click to try again",   bg: "bg-[#27272A]", text: "text-[#F4F4F5]" }
+  idle:    { icon: "◎",   title: "Ready when you are", hint: "Click to start",       bg: "bg-[#27272A]", text: "text-[#F4F4F5]" },
+  waiting: { icon: "•••", title: "Wait for green",     hint: "Not yet. Stay ready.", bg: "bg-[#4C0519]", text: "text-[#F4F4F5]" },
+  go:      { icon: "!",   title: "Click now!",         hint: "Go, go, go!",          bg: "bg-[#D9F99D]", text: "text-[#0A0A0A]" },
+  result:  { icon: "✓",   title: "",                   hint: "Click to play again",  bg: "bg-[#27272A]", text: "text-[#F4F4F5]" },
+  tooSoon: { icon: "↻",   title: "Too soon!",          hint: "Click to try again",   bg: "bg-[#27272A]", text: "text-[#F4F4F5]" }
 };
 
 const ALL_BG   = ["bg-[#27272A]", "bg-[#4C0519]", "bg-[#D9F99D]"];
@@ -22,7 +22,7 @@ function render(name, ms) {
   const s = SCREENS[name];
   $("icon").textContent = s.icon;
   $("title").textContent = name === "result" ? ms + " ms" : s.title;
-  $("description").textContent = s.description;
+  $("hint").textContent = s.hint;
 
   panel.classList.remove(...ALL_BG, ...ALL_TEXT);
   panel.classList.add(s.bg, s.text);
